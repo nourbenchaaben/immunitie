@@ -52,18 +52,30 @@ export default function ProteinViewer({ pdbId, sourceLabel, sourceUrl }: Props) 
         resizeObserver = new ResizeObserver(onResize);
         resizeObserver.observe(container);
 
-        const response = await fetch(
-          `https://files.rcsb.org/download/${encodeURIComponent(pdbId)}-assembly1.cif`,
-          { signal: controller.signal },
-        );
-        if (!response.ok) {
-          throw new Error(`RCSB returned HTTP ${response.status} for PDB ${pdbId}`);
+        const normalizedPdbId = encodeURIComponent(pdbId.toUpperCase());
+        const sources = [
+          { url: `https://files.rcsb.org/download/${normalizedPdbId}.cif`, format: 'cif' },
+          { url: `https://files.rcsb.org/download/${normalizedPdbId}-assembly1.cif`, format: 'cif' },
+          { url: `https://files.rcsb.org/download/${normalizedPdbId}.pdb`, format: 'pdb' },
+        ] as const;
+        let pdbData = '';
+        let modelFormat: (typeof sources)[number]['format'] = 'cif';
+        let lastStatus = 0;
+        for (const source of sources) {
+          const response = await fetch(source.url, { signal: controller.signal });
+          lastStatus = response.status;
+          if (response.ok) {
+            pdbData = await response.text();
+            modelFormat = source.format;
+            break;
+          }
         }
-
-        const pdbData = await response.text();
+        if (!pdbData) {
+          throw new Error(`RCSB returned HTTP ${lastStatus} for PDB ${pdbId}`);
+        }
         if (cancelled) return;
 
-        viewer.addModel(pdbData, 'cif');
+        viewer.addModel(pdbData, modelFormat);
         const chains = Array.from(
           new Set(
             viewer
@@ -72,8 +84,8 @@ export default function ProteinViewer({ pdbId, sourceLabel, sourceUrl }: Props) 
               .filter((chain): chain is string => Boolean(chain)),
           ),
         );
-        if (pdbId.toUpperCase() === '3H47' && chains.length !== 6) {
-          throw new Error(`Expected six chains in the 3H47 biological assembly; found ${chains.length}`);
+        if (chains.length === 0) {
+          throw new Error(`RCSB structure ${pdbId} contains no identifiable chains`);
         }
         const chainColors = ['#FF8C42', '#00D9C0', '#FF2E63', '#A78BFA', '#60A5FA', '#F8F4EC'];
         chains.forEach((chain, index) => {

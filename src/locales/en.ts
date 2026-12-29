@@ -53,7 +53,7 @@ export const en = {
         year: '2026–2027',
       },
       notes:
-        "Welcome. This presentation explores how computational methods can predict HLA class I epitopes from HIV-1 Gag p24. We'll walk through the protein, the sequence, two prediction approaches, and what the predictions could mean experimentally. The final slide highlights the path from in silico work to experimental validation.",
+        'Good morning everyone. Today, Me and dorra will be  presenting In Silico Prediction of HLA Class I Epitopes on the HIV-1 Gag p24 protein.\n\nSince HIV-1 targets CD4+ T cells, it progressively weakens the human immune system, making cell-mediated immunity essential to the immune response. On the right, you can see the virus structure—its outer envelope, RNA genome, and the p24 capsid core, which is our focus today.',
     },
     s02: {
       label: '02 / Target protein',
@@ -80,7 +80,7 @@ export const en = {
       },
       schematic: 'Location of p24 within HIV-1',
       notes:
-        "This is p24 — the capsid protein of HIV-1, PDB structure 3H47. Notice the hexameric arrangement, which is characteristic of the mature capsid. p24 is a well-studied target because it is both structurally essential and immunologically relevant.",
+        "This is p24, the protein that builds the viral capsid. It is essential to the virus's structure, stays highly conserved, and its epitopes are frequently recognized by CD8+ T cells—making it very relevant for both immunology and vaccine design.",
     },
     s03: {
       label: '03 / Data preparation',
@@ -122,7 +122,7 @@ export const en = {
         pending: '231 amino-acid p24 sequence from UniProt P04591.',
       },
       notes:
-        "The pipeline starts with a validated protein sequence. p24 sits at positions 133–363 of the Gag polyprotein. Every downstream prediction depends on this correct extraction — same sequence, same length, and the same three HLA alleles across both tools.",
+        'Now we prepare the input data. We take the HIV-1 Gag protein from UniProt which is 500 amino acids long and zoom in on the p24 region—about 231 amino acids long. From that sequence, we slice 9-amino-acid fragments and test them against three common HLA types so every tool starts from the exact same input.',
     },
     s04: {
       label: '04 / Prediction methods',
@@ -152,7 +152,7 @@ export const en = {
       workflowResult: 'Comparable predictions',
       note: 'SYFPEITHI and IEDB use different scales — the two tools are not summed or averaged.',
       notes:
-        "We deliberately used two independent methods. SYFPEITHI is motif-based and score-oriented. IEDB returns a percentile rank, and often an IC50. Their scoring scales differ, so we don't average them — we look at agreement between top-ranked sets.",
+        "we did use **two independent approaches**: **SYFPEITHI**, which is motif-based where a **higher score** means better compatibility, and **IEDB**, which predicts MHC class I binding using a **percentile rank** (where a lower rank indicates stronger binding). Because their scales differ, we don't average the scores—instead, we compare the **top-ranked candidates** identified by both tools using the exact same sequence, alleles, and peptide length",
     },
     s05: {
       label: '05 / Results — SYFPEITHI',
@@ -292,7 +292,7 @@ export const en = {
       thanks: 'Thank you',
       questions: 'Questions?',
       notes:
-        "Across 42 supplied records, SYFPEITHI and IEDB NetMHCpan EL 4.1 ranked seven peptides for each of three HLA alleles. The previous slide presents the shortlist supported by both prediction methods. The score scales differ, and no IC50 values or experimental results were supplied, so these candidates remain hypotheses. The next step is laboratory validation of binding, T-cell recognition, and natural presentation.",
+        "To conclude, computational predictions are a starting point, not proof—binding doesn't guarantee a real T-cell response, and our coverage is still limited to a few HLA alleles and viral diversity. Moving forward, these candidates need lab validation, broader allele testing, and further study.",
     },
   },
   footer: {
