@@ -8,9 +8,10 @@ import { useLanguage } from '../hooks/useLanguage';
 interface Props {
   pdbId: string;
   sourceLabel?: string;
+  sourceUrl?: string;
 }
 
-export default function ProteinViewer({ pdbId, sourceLabel }: Props) {
+export default function ProteinViewer({ pdbId, sourceLabel, sourceUrl }: Props) {
   const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<GLViewer | null>(null);
@@ -169,7 +170,7 @@ export default function ProteinViewer({ pdbId, sourceLabel }: Props) {
         {status === 'ready' && (
           <div className="absolute bottom-3 left-3 right-3 z-10 flex items-end justify-between pointer-events-none">
             <a
-              href={`https://www.rcsb.org/structure/${pdbId}`}
+              href={sourceUrl ?? `https://www.rcsb.org/structure/${pdbId}`}
               target="_blank"
               rel="noreferrer noopener"
               className="pointer-events-auto inline-flex items-center gap-1 rounded bg-navy-950/80 px-2 py-1 text-[10px] font-mono text-muted transition hover:text-accentCyan group"

@@ -59,7 +59,13 @@ export default function SlideContainer({
         touchStart.current = null;
       }}
     >
-      <AnimatePresence mode="wait" custom={direction}>
+      {/*
+       * Mount the incoming slide immediately instead of waiting for the
+       * outgoing slide to finish. With `mode="wait"`, rapid navigation can
+       * leave the exiting slide at opacity 0 while the latest slide is still
+       * queued, which produces a blank presentation frame.
+       */}
+      <AnimatePresence mode="sync" custom={direction}>
         <motion.div
           key={index}
           custom={direction}

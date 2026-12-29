@@ -252,9 +252,9 @@ export const en = {
           'Assess the relevance of the candidate for future vaccine research.',
       },
       visualAlts: {
-        binding: 'SARS-CoV-2 ORF6 suppression of MHC-I and cytotoxic T-cell recognition',
-        tcell: 'Neoantigens and cancer immunotherapy overview',
-        natural: 'Respiratory syncytial virus vaccine development and evaluation',
+        binding: 'HLA-A2 presenting peptide LLLGIGILV, RCSB PDB 7ZUC',
+        tcell: 'T-cell response assay diagram',
+        natural: 'Natural antigen presentation diagram',
         confirmation: 'Immune evaluation and vaccine follow-up diagram',
       },
       zoomImage: 'Zoom image',

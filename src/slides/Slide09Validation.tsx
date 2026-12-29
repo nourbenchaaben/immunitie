@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FlaskConical, Users, Dna, CheckCircle2, ArrowDown, ExternalLink, ZoomIn, X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { useLanguage } from '../hooks/useLanguage';
+import ProteinViewer from '../components/ProteinViewer';
 
 const ICONS: Record<string, React.ComponentType<any>> = {
   binding: FlaskConical,
@@ -11,12 +12,10 @@ const ICONS: Record<string, React.ComponentType<any>> = {
   confirmation: CheckCircle2,
 };
 
-const BINDING_DIAGRAM_URL =
-  'https://images.openai.com/static-rsc-4/OUzgs0mcW2odybR-h3agaZ6PGDbSFLVpsVhM9jFsavMN9OSSHIbwiKoMIpq2eQD729AR-Ks2Am69ArCaGz_nuvjXK9wZHwXf6S9MmLAfRU4_g9xfV7RKuDiFV2TleZ3qan9zMNLZx9tgqwME2q65Bu6h4Jksmy0ZiGOTLBs8D7o?purpose=inline';
 const TCELL_DIAGRAM_URL =
-  'https://images.openai.com/static-rsc-4/maq2QyQlyRnq-NY7JaUoQ-ZoBBKE6U0uPvy8UY5lGyz6BGrzEEQrrskAzImpvwzlvr3d6yB1pgAyRhaWCgGVCKitFDC12TMtUWV5YbEEodUjrCec-yKsw49paNRp1msj5HuT3ykqGFvGiqz_9HZE2p8TddmUMTDPc4xVMxTB_xE?purpose=inline';
+  'https://images.openai.com/static-rsc-4/9uK9zvMKhjC74OW_0wIq--hTi6oF29Pj4167jWtbaj8PBAYAoMP1yaiJAHrNpPsXTrGUOC6WG2NlNxAH55-qXmQvQhby0yb7ZdGBmwMWuPge2T9IizqivScabo1eDyBNym1HKE4VBNOPIhqirQKOO7uIfyWREVYUhNAuQyC8oY3QIP3km-JwoBhP87i-BERQ?purpose=fullsize';
 const NATURAL_PRESENTATION_DIAGRAM_URL =
-  'https://images.openai.com/static-rsc-4/lvAOH7mDgnpUCqyPyDAnAUJTmyBtVdlz9SJA5KpE_ad8BFItOsMouzEH6tfSpFBd10SWMyB3HIAV6GvW-xXCDjWIQa_eNdl_s0ZCeQ_Qv0ErlKZh8xoPljGSCADzW7ag3hPzs7gIEitKRtrffJy_xpzbtObRmr8ZV8wS3uYVyoM?purpose=inline';
+  'https://images.openai.com/static-rsc-4/0s5eNHSfpxNlN6PM379Wll6SO1tVzXA5hKiMi1TGqgP3w7Q9o4Ys_o03Yaju-fqRVJHa9lI21o8FXkH5mmhGMwdsX1kYQEVO1fvJCesE9C3HTHagkkbsVhMp4ciVeUfM6j3XXYw-SgpvUNnY142nIc7dWF_62LIhYiLCL8kQjfElT2VzWRXzyA1-rLR4Jx-t?purpose=fullsize';
 const CONFIRMATION_DIAGRAM_URL =
   'https://images.openai.com/static-rsc-4/9f6x6LSQ7Z4erV_2uVb2dXv855D1ggy_9SKooZ3l9STydB4aG8cMOdIi8O-h_gjvOwNXNHim-BIha6j1-Xn3_w00AxNp_1E53RsA4OG_9rt1ckWSOj-NiCwybps26bLsErYEQqir24qwuBaMj58kbULU7mXht57ZpLgp30U-1X5ZWgOjE2yl-rgRHKpLqM7E?purpose=fullsize';
 export default function Slide09Validation() {
@@ -25,9 +24,7 @@ export default function Slide09Validation() {
   const [active, setActive] = useState<string>('binding');
   const activeStage = s.stages.find((stage) => stage.key === active);
   const detail = s.stageDetails[active as keyof typeof s.stageDetails];
-  const visual = active === 'binding'
-    ? { src: BINDING_DIAGRAM_URL, alt: s.visualAlts.binding }
-    : active === 'tcell'
+  const visual = active === 'tcell'
       ? { src: TCELL_DIAGRAM_URL, alt: s.visualAlts.tcell }
       : active === 'natural'
         ? { src: NATURAL_PRESENTATION_DIAGRAM_URL, alt: s.visualAlts.natural }
@@ -106,15 +103,15 @@ export default function Slide09Validation() {
           </div>
 
           {/* Detail panel */}
-          <div className="md:col-span-7">
-            <AnimatePresence mode="wait">
+          <div className="md:col-span-7 relative h-full">
+            <AnimatePresence mode="sync">
               <motion.div
                 key={active}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.35 }}
-                className="rounded-lg border border-white/10 bg-[#080c13]/90 shadow-[0_12px_48px_rgba(0,0,0,0.28)] p-5 md:p-6 h-full flex flex-col min-h-0"
+                className="absolute inset-0 rounded-lg border border-white/10 bg-[#080c13]/90 shadow-[0_12px_48px_rgba(0,0,0,0.28)] p-5 md:p-6 h-full flex flex-col min-h-0"
               >
                 <div className="label-tiny mb-2 text-accentCyan">{activeStage?.caption}</div>
                 <h3 className="font-display text-2xl md:text-3xl text-ink mb-3">{activeStage?.title}</h3>
@@ -122,16 +119,24 @@ export default function Slide09Validation() {
                   <p className="text-sm md:text-base text-ink/85 leading-relaxed mb-4">{detail}</p>
                 )}
                 <div className="relative flex-1 min-h-[220px]">
-                  <ReferenceImage
-                    src={visual.src}
-                    fallbackHref={visual.src}
-                    alt={visual.alt}
-                    label={activeStage?.title ?? ''}
-                    zoomLabel={s.zoomImage}
-                    closeLabel={s.closeImage}
-                    openOriginalLabel={s.openOriginal}
-                    unavailableLabel={s.unavailableImage}
-                  />
+                  {active === 'binding' ? (
+                    <ProteinViewer
+                      pdbId="7ZUC"
+                      sourceLabel="Source: RCSB PDB 7ZUC"
+                      sourceUrl="https://www.rcsb.org/3d-view/7ZUC/1"
+                    />
+                  ) : (
+                    <ReferenceImage
+                      src={visual.src}
+                      fallbackHref={visual.src}
+                      alt={visual.alt}
+                      label={activeStage?.title ?? ''}
+                      zoomLabel={s.zoomImage}
+                      closeLabel={s.closeImage}
+                      openOriginalLabel={s.openOriginal}
+                      unavailableLabel={s.unavailableImage}
+                    />
+                  )}
                 </div>
               </motion.div>
             </AnimatePresence>
